@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b1020">
+<title>PRINT HUB — Gestion 3D V1.1</title>
+<style>
+:root{--bg:#0b1020;--panel:#121a2d;--panel2:#182238;--line:#26334d;--text:#eef3ff;--muted:#93a2bd;--accent:#7c8cff;--accent2:#9a7cff;--green:#42d6a4;--yellow:#f4c66a;--red:#ff7887;--shadow:0 18px 50px #0005}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% -10%,#26325a 0,transparent 36%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer}.app{display:flex;min-height:100vh}.sidebar{width:248px;padding:26px 16px;border-right:1px solid var(--line);background:#0d1425d9;display:flex;flex-direction:column;gap:28px;flex-shrink:0}.brand{display:flex;align-items:center;gap:11px;padding:0 10px}.logo{width:43px;height:39px;border-radius:13px;background:linear-gradient(135deg,#8794ff,#9c6cff);display:grid;place-items:center;font-weight:900;font-size:12px;letter-spacing:-.5px;color:white;box-shadow:0 8px 24px #7c8cff55}.brand strong{letter-spacing:1.7px;font-size:17px}.brand small{display:block;color:var(--muted);font-size:11px;letter-spacing:.7px}.nav-label{padding:0 12px;color:#667793;text-transform:uppercase;font-size:10px;font-weight:800;letter-spacing:1.4px;margin-bottom:8px}.nav{display:grid;gap:5px}.nav button{border:0;background:transparent;color:var(--muted);text-align:left;padding:12px 13px;border-radius:11px;display:flex;align-items:center;gap:12px;font-weight:600}.nav button:hover,.nav button.active{background:#222e4a;color:#fff}.nav button.active{box-shadow:inset 3px 0 var(--accent)}.ico{width:20px;text-align:center;font-size:17px}.side-note{margin-top:auto;border:1px solid var(--line);background:linear-gradient(145deg,#192544,#121a2d);border-radius:15px;padding:15px}.side-note b{font-size:13px}.side-note p{font-size:12px;color:var(--muted);margin:5px 0 0}.main{flex:1;min-width:0;padding:30px clamp(18px,4vw,52px) 50px;max-width:1600px;margin:0 auto;width:100%}.topbar{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:28px}.eyebrow{color:#9aa8ff;text-transform:uppercase;letter-spacing:1.6px;font-size:10px;font-weight:800}.page-title{font-size:clamp(25px,3vw,34px);line-height:1.15;margin:5px 0 0;letter-spacing:-.8px}.top-actions{display:flex;gap:9px;align-items:center}.pill{border:1px solid var(--line);background:#121a2d;color:var(--muted);border-radius:99px;padding:8px 12px;font-size:12px}.btn{border:0;border-radius:11px;padding:10px 15px;background:linear-gradient(135deg,#8794ff,#7968e8);color:white;font-weight:750;box-shadow:0 8px 22px #7c8cff2b}.btn:hover{filter:brightness(1.1);transform:translateY(-1px)}.btn.secondary{background:#202c46;border:1px solid #344361;box-shadow:none;color:#eaf0ff}.btn.ghost{background:transparent;border:1px solid var(--line);box-shadow:none;color:var(--muted)}.btn.danger{background:#492332;color:#ffb7c0;box-shadow:none}.grid{display:grid;gap:16px}.stats-grid{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:18px}.stat,.panel,.job,.filament-card,.wish-card{background:linear-gradient(145deg,#151f34,#11192b);border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow)}.stat{padding:18px}.stat-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px;font-weight:650}.stat-icon{width:33px;height:33px;border-radius:10px;background:#273354;display:grid;place-items:center;font-size:16px}.stat-value{font-size:28px;font-weight:800;letter-spacing:-1px;margin-top:13px}.stat-sub{font-size:11px;color:var(--muted);margin-top:2px}.two-col{grid-template-columns:minmax(0,1.35fr) minmax(280px,.8fr)}.panel{padding:20px;margin-bottom:16px}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}.panel-head h2{font-size:16px;margin:0}.panel-head p{margin:3px 0 0;color:var(--muted);font-size:12px}.link-btn{border:0;background:transparent;color:#aab4ff;font-size:12px;font-weight:700}.empty{border:1px dashed #34425f;border-radius:13px;padding:27px 15px;text-align:center;color:var(--muted)}.empty .big{font-size:27px;margin-bottom:7px}.empty b{display:block;color:#dce5ff;margin-bottom:3px}.empty p{font-size:12px;margin:0 0 13px}.job-list{display:grid;gap:9px}.job{padding:13px 14px;display:flex;align-items:center;gap:12px;box-shadow:none;background:#151f33}.drag{color:#667793;font-size:18px;cursor:grab}.priority{width:26px;height:26px;border-radius:8px;background:#283557;display:grid;place-items:center;color:#cbd3ff;font-weight:800;font-size:12px;flex-shrink:0}.job-main{flex:1;min-width:0}.job-title{font-weight:750;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.job-meta{font-size:11px;color:var(--muted);margin-top:3px}.status{font-size:10px;font-weight:800;padding:5px 8px;border-radius:99px;white-space:nowrap;background:#3b3424;color:#f4ce7d}.status.done{background:#173d37;color:#72e5bd}.status.progress{background:#24365b;color:#a8c4ff}.job-actions{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.icon-btn{border:1px solid var(--line);background:#1c2942;color:#bdc9e4;border-radius:8px;padding:6px 8px}.section{display:none}.section.active{display:block}.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:18px 0}.toolbar input,.toolbar select,.field input,.field select,.field textarea{width:100%;background:#0d1526;border:1px solid #2c3a56;color:var(--text);padding:11px 12px;border-radius:10px;outline:none}.toolbar input{max-width:300px}.toolbar input:focus,.field input:focus,.field select:focus,.field textarea:focus{border-color:#8794ff}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.filament-card,.wish-card{padding:16px;box-shadow:none}.filament-top{display:flex;align-items:center;gap:11px}.swatch{width:39px;height:39px;border-radius:12px;border:2px solid #ffffff25;flex-shrink:0}.filament-name{font-weight:800}.muted{color:var(--muted);font-size:12px}.tag{display:inline-flex;background:#222e49;color:#bac7e4;border-radius:7px;padding:4px 7px;font-size:10px;font-weight:750;margin:9px 4px 0 0}.bar{height:7px;background:#28344d;border-radius:99px;overflow:hidden;margin:12px 0 6px}.bar span{display:block;height:100%;background:linear-gradient(90deg,#7c8cff,#48d7b0);border-radius:99px}.card-bottom{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:12px}.money{font-weight:800}.wish-card h3{font-size:14px;margin:0 0 4px}.wish-card .price{font-size:20px;font-weight:800;margin:10px 0}.wish-card a,.job a{color:#aab4ff;text-decoration:none}.wish-card a:hover,.job a:hover{text-decoration:underline}.chart-wrap{height:190px;display:flex;align-items:end;gap:12px;padding:12px 4px 0;border-bottom:1px solid var(--line)}.bar-col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:end;height:100%;gap:7px}.bar-col span{font-size:10px;color:var(--muted)}.bar-col i{display:block;width:min(38px,80%);background:linear-gradient(180deg,#9b8cff,#6478e9);border-radius:7px 7px 2px 2px;min-height:3px}.legend{display:flex;gap:15px;color:var(--muted);font-size:11px;margin-top:12px}.dot{width:7px;height:7px;border-radius:50%;display:inline-block;margin-right:5px;background:#8794ff}.table{width:100%;border-collapse:collapse;font-size:12px}.table th{text-align:left;color:#8493af;font-size:10px;text-transform:uppercase;letter-spacing:1px;padding:10px;border-bottom:1px solid var(--line)}.table td{padding:12px 10px;border-bottom:1px solid #202c43}.table tr:last-child td{border-bottom:0}.modal-backdrop{position:fixed;inset:0;background:#050914c9;display:none;align-items:center;justify-content:center;padding:18px;z-index:10}.modal-backdrop.show{display:flex}.modal{width:min(560px,100%);max-height:90vh;overflow:auto;background:#151f34;border:1px solid #354361;border-radius:18px;padding:22px;box-shadow:0 25px 80px #0009}.modal h2{margin:0 0 5px;font-size:19px}.modal>p{margin:0 0 18px;color:var(--muted);font-size:12px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:grid;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:11px;color:#aab7d0;font-weight:700}.field textarea{min-height:75px;resize:vertical}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}.toast{position:fixed;bottom:22px;right:22px;background:#1d3150;border:1px solid #415781;color:#e9efff;padding:12px 16px;border-radius:11px;box-shadow:var(--shadow);opacity:0;transform:translateY(8px);transition:.2s;pointer-events:none;z-index:20}.toast.show{opacity:1;transform:translateY(0)}.mobile-head{display:none}
+@media(max-width:1050px){.stats-grid{grid-template-columns:repeat(2,1fr)}.cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){.app{display:block}.sidebar{width:100%;padding:13px 14px;border-right:0;border-bottom:1px solid var(--line);gap:12px}.brand{padding:0 5px}.nav-label,.side-note{display:none}.nav{display:flex;overflow-x:auto;padding-bottom:2px}.nav button{white-space:nowrap;padding:9px 11px;font-size:12px}.main{padding:22px 15px 40px}.topbar{align-items:flex-start}.top-actions .pill{display:none}.two-col{grid-template-columns:1fr}.cards{grid-template-columns:1fr}.stats-grid{gap:10px}.stat{padding:14px}.stat-value{font-size:23px}.job{gap:8px;padding:11px}.job-actions .edit{display:none}.toolbar{align-items:stretch;flex-direction:column}.toolbar input{max-width:none}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}}
+
+/* Menus de suggestions PRINT HUB */
+.suggest-wrap{position:relative;display:flex;align-items:stretch}
+.suggest-wrap input{width:100%;padding-right:46px}
+.suggest-toggle{position:absolute;right:5px;top:5px;bottom:5px;width:36px;border:1px solid var(--line);border-radius:9px;background:var(--panel2);color:var(--text);font-size:16px}
+.suggest-menu{display:none;position:absolute;z-index:100;top:calc(100% + 5px);left:0;right:0;max-height:230px;overflow:auto;background:#182238;border:1px solid #405071;border-radius:11px;box-shadow:0 14px 35px #0009;padding:5px}
+.suggest-menu.open{display:block}
+.suggest-option{display:block;width:100%;text-align:left;border:0;background:transparent;color:var(--text);padding:9px 11px;border-radius:7px}
+.suggest-option:hover{background:#2a3857}
+
+
+.filament-use-list{display:grid;gap:9px}
+.filament-use-row{display:grid;grid-template-columns:minmax(0,1fr) 115px 38px;gap:8px;align-items:end}
+.filament-use-row select,.filament-use-row input{width:100%;min-width:0}
+.filament-use-row .remove-use{height:42px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);color:var(--text)}
+.add-use{margin-top:9px;border:1px dashed #52658c;background:transparent;color:var(--text);border-radius:10px;padding:9px 12px}
+.use-labels{display:grid;grid-template-columns:minmax(0,1fr) 115px 38px;gap:8px;color:var(--muted);font-size:12px}
+@media(max-width:560px){.filament-use-row{grid-template-columns:minmax(0,1fr) 90px 34px}.use-labels{grid-template-columns:minmax(0,1fr) 90px 34px}}
+
+
+.job-status-select{border:1px solid #52658c;background:#202c46;color:var(--text);border-radius:9px;padding:8px 10px;font-size:12px;min-width:132px;max-width:150px;font-weight:700;flex-shrink:0}
+.queue-order-btn{border:1px solid #52658c;background:#202c46;color:#eaf0ff;border-radius:8px;padding:7px 9px;font-size:12px;font-weight:750;white-space:nowrap}
+.queue-order-btn:hover{background:#304366;border-color:#8794ff}
+.job-actions{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+@media(max-width:760px){.job{flex-wrap:wrap}.job-main{flex:1 1 calc(100% - 90px)}.job-status-select{order:5;flex:1 1 145px;max-width:none}.job-actions{order:6;flex:1 1 100%;justify-content:flex-end}.queue-order-btn{padding:8px 11px}}
+.job.dragging{opacity:.4;border-style:dashed}
+.job.drag-over{outline:2px solid var(--accent);outline-offset:2px}
+.drag{cursor:grab;user-select:none}
+
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand"><div class="logo">3DH</div><div><strong>PRINT HUB</strong><small>3D WORKSPACE · V1.1</small></div></div>
+  <div><div class="nav-label">Espace de travail</div><nav class="nav">
+    <button class="active" data-tab="dashboard"><span class="ico">▦</span>Vue d'ensemble</button>
+    <button data-tab="queue"><span class="ico">☷</span>File d'impression</button>
+    <button data-tab="filaments"><span class="ico">◉</span>Mes filaments</button>
+    <button data-tab="wishlist"><span class="ico">♡</span>Souhaits</button>
+    <button data-tab="stats"><span class="ico">▥</span>Statistiques</button>
+  </nav></div>
+  <div class="side-note"><b>Ton atelier, organisé.</b><p>Garde tes impressions, tes bobines et ton budget au même endroit.</p></div>
+</aside>
+<main class="main">
+  <header class="topbar">
+    <div><div class="eyebrow" id="eyebrow">TON ATELIER NUMÉRIQUE</div><h1 class="page-title" id="pageTitle">Vue d'ensemble</h1></div>
+    <div class="top-actions"><span class="pill">● Données sauvegardées sur cet appareil</span><button class="btn" id="quickAdd">＋ Ajouter</button></div>
+  </header>
+
+  <section class="section active" id="dashboard">
+    <div class="grid stats-grid">
+      <div class="stat"><div class="stat-top">À imprimer <span class="stat-icon">▤</span></div><div class="stat-value" id="sQueue">0</div><div class="stat-sub">projets dans ta file</div></div>
+      <div class="stat"><div class="stat-top">Bobines en stock <span class="stat-icon">◉</span></div><div class="stat-value" id="sSpools">0</div><div class="stat-sub" id="sGrams">0 g disponibles</div></div>
+      <div class="stat"><div class="stat-top">Dépenses filament <span class="stat-icon">＄</span></div><div class="stat-value" id="sSpend">0 $</div><div class="stat-sub">achats enregistrés</div></div>
+      <div class="stat"><div class="stat-top">Impressions finies <span class="stat-icon">✓</span></div><div class="stat-value" id="sDone">0</div><div class="stat-sub">dans ton historique</div></div>
+    </div>
+    <div class="grid two-col">
+      <div class="panel"><div class="panel-head"><div><h2>Prochaines impressions</h2><p>Les projets prioritaires de ta file.</p></div><button class="link-btn" data-goto="queue">Voir la file →</button></div><div id="dashQueue"></div></div>
+      <div>
+        <div class="panel"><div class="panel-head"><div><h2>État des filaments</h2><p>Vue rapide de ton inventaire.</p></div><button class="link-btn" data-goto="filaments">Inventaire →</button></div><div id="dashFilaments"></div></div>
+        <div class="panel"><div class="panel-head"><div><h2>Budget filament</h2><p>Total des achats enregistrés.</p></div></div><div style="display:flex;align-items:baseline;gap:8px"><strong style="font-size:30px" id="dashBudget">0 $</strong><span class="muted">dépensés</span></div><p class="muted" style="margin-bottom:0">Ajoute le prix d'achat de tes bobines pour suivre tes dépenses.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="queue">
+    <div class="panel"><div class="panel-head"><div><h2>Ta file d'impression</h2><p>Change l'ordre avec les flèches. Les impressions terminées vont dans l'historique.</p></div><button class="btn" data-add="job">＋ Nouvelle impression</button></div><div id="queueList"></div></div><div class="panel"><div class="panel-head"><div><h2>Impressions faites</h2><p>Tes impressions terminées, modifiables à tout moment.</p></div><span class="tag" id="completedCount">0 terminée(s)</span></div><div id="completedList"></div></div>
+  </section>
+
+  <section class="section" id="filaments">
+    <div class="panel"><div class="panel-head"><div><h2>Retraits de filament en attente</h2><p>Vérifie et ajuste la quantité réellement utilisée avant de la retirer du stock.</p></div><span class="tag" id="withdrawalCount">0 en attente</span></div><div id="pendingWithdrawals"></div></div>
+    <div class="panel"><div class="panel-head"><div><h2>Inventaire des bobines</h2><p>Gère les matériaux, couleurs, quantités et coûts.</p></div><button class="btn" data-add="filament">＋ Ajouter une bobine</button></div>
+      <div class="toolbar"><input id="filamentSearch" placeholder="Rechercher une bobine, marque, matériau…"><span class="muted" id="filamentCount">0 bobine</span></div><div class="cards" id="filamentCards"></div>
+    </div>
+  </section>
+
+  <section class="section" id="wishlist">
+    <div class="panel"><div class="panel-head"><div><h2>Liste de souhaits</h2><p>Les filaments que tu aimerais acheter plus tard.</p></div><button class="btn" data-add="wish">＋ Ajouter un souhait</button></div><div class="toolbar"><div class="muted" id="wishTotal">0 souhait</div></div><div class="cards" id="wishCards"></div></div>
+  </section>
+
+  <section class="section" id="stats">
+    <div class="grid stats-grid">
+      <div class="stat"><div class="stat-top">Coût total des bobines <span class="stat-icon">＄</span></div><div class="stat-value" id="stCost">0 $</div><div class="stat-sub">prix d'achat saisis</div></div>
+      <div class="stat"><div class="stat-top">Filament disponible <span class="stat-icon">◉</span></div><div class="stat-value" id="stStock">0 kg</div><div class="stat-sub">quantité restante estimée</div></div>
+      <div class="stat"><div class="stat-top">Projets terminés <span class="stat-icon">✓</span></div><div class="stat-value" id="stDone">0</div><div class="stat-sub">impressions archivées</div></div>
+      <div class="stat"><div class="stat-top">Projets en attente <span class="stat-icon">⌛</span></div><div class="stat-value" id="stPending">0</div><div class="stat-sub">dans la file d'impression</div></div>
+    </div>
+    <div class="panel" style="margin-bottom:18px"><div class="panel-head" style="margin-bottom:5px"><div><h2>Historique de production</h2><p id="stSince">Date de la première impression à venir</p></div><strong id="stSinceCount">0 impression(s) depuis</strong></div></div>
+    <div class="grid two-col"><div class="panel"><div class="panel-head"><div><h2>Répartition du stock</h2><p>Grammes restants par matériau.</p></div></div><div id="stockChart"></div></div><div class="panel"><div class="panel-head"><div><h2>Dernières impressions terminées</h2><p>Ton historique de production.</p></div></div><div id="history"></div></div></div>
+  </section>
+</main>
+</div>
+
+
+<datalist id="brandSuggestions">
+<option value="Bambu Lab"><option value="SUNLU"><option value="eSUN"><option value="Polymaker"><option value="Creality"><option value="ELEGOO"><option value="Anycubic"><option value="Prusament"><option value="Overture"><option value="Hatchbox"><option value="Inland"><option value="Flashforge"><option value="Fiberlogy"><option value="Spectrum"><option value="ColorFabb"><option value="3DJAKE"><option value="MatterHackers"><option value="Atomic Filament"><option value="Proto-pasta"><option value=" Jessie"><option value="NinjaTek"><option value="FormFutura"><option value="Fillamentum"><option value="AzureFilm"><option value="Devil Design"><option value="Geeetech"><option value="JAYO"><option value="ERYONE"><option value="TINMORRY"><option value="Duramic 3D"><option value="YOUSU"><option value="AMOLEN"><option value="IIID Max"><option value="CC3D"><option value="GST3D"><option value="Keene Village Plastics"><option value="IC3D"><option value="3DXTECH"><option value="Taulman3D"><option value="Matter3D"><option value="EconoFil"><option value="Filaments.ca"><option value="3D Printing Canada"><option value="Voxel Factory"><option value="Filamentive"><option value="Reprapper"><option value="RepRapper"><option value="Nobufil"><option value="Recreus"><option value="Winkle"><option value="Liqcreate"><option value="Polymaker Panchroma"><option value="BASF Forward AM"><option value="Kimya"><option value="Ultimaker"><option value="Raise3D"><option value="QIDI"><option value="AnkerMake"><option value="Flashforge">
+</datalist>
+<datalist id="colorSuggestions">
+<option value="Noir"><option value="Blanc"><option value="Gris"><option value="Gris clair"><option value="Gris foncé"><option value="Argent"><option value="Or"><option value="Cuivre"><option value="Bronze"><option value="Rouge"><option value="Rouge foncé"><option value="Bordeaux"><option value="Orange"><option value="Jaune"><option value="Vert"><option value="Vert forêt"><option value="Vert olive"><option value="Bleu"><option value="Bleu marine"><option value="Bleu ciel"><option value="Turquoise"><option value="Cyan"><option value="Violet"><option value="Mauve"><option value="Rose"><option value="Rose pâle"><option value="Magenta"><option value="Brun"><option value="Beige"><option value="Crème"><option value="Transparent"><option value="Naturel"><option value="Arc-en-ciel"><option value="Tricolore"><option value="Silk multicolore">
+</datalist>
+<datalist id="materialSuggestions">
+<option value="PLA"><option value="PLA+"><option value="PLA Matte"><option value="PLA Basic"><option value="PLA Silk"><option value="PLA Tough"><option value="PLA-CF"><option value="PETG"><option value="PETG HF"><option value="PETG-CF"><option value="ABS"><option value="ASA"><option value="TPU 95A"><option value="TPU 85A"><option value="PA"><option value="PA-CF"><option value="PA6"><option value="PA12"><option value="PC"><option value="PCTG"><option value="PVA"><option value="HIPS"><option value="PP"><option value="Wood PLA"><option value="Metal PLA"><option value="Glow-in-the-dark PLA"><option value="Autre">
+</datalist>
+
+<div class="modal-backdrop" id="modalBackdrop"><div class="modal"><h2 id="modalTitle">Ajouter</h2><p id="modalDesc">Entre les informations ci-dessous.</p><form id="entryForm"><div class="form-grid" id="formFields"></div><div class="modal-actions"><button type="button" class="btn ghost" id="cancelModal">Annuler</button><button class="btn" type="submit">Enregistrer</button></div></form></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const KEY='printHubV01';
+let data=JSON.parse(localStorage.getItem(KEY)||'null')||{jobs:[],filaments:[],wishes:[],history:[]};
+if(!Array.isArray(data.pendingWithdrawals))data.pendingWithdrawals=[];
+let modalType='',editId=null,editingHistory=false;
+const $=id=>document.getElementById(id);
+const money=n=>new Intl.NumberFormat('fr-CA',{style:'currency',currency:'CAD',maximumFractionDigits:2}).format(Number(n)||0);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
+function toast(msg){$('toast').textContent=msg;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2300)}
+function go(tab){document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id===tab));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.tab===tab));let names={dashboard:'Vue d’ensemble',queue:'File d’impression',filaments:'Mes filaments',wishlist:'Liste de souhaits',stats:'Statistiques'};$('pageTitle').textContent=names[tab];$('eyebrow').textContent=tab==='dashboard'?'TON ATELIER NUMÉRIQUE':'GESTION 3D';}
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>go(b.dataset.tab));
+document.querySelectorAll('[data-goto]').forEach(b=>b.onclick=()=>go(b.dataset.goto));
+function field(name,label,type='text',opts={}){let id='f_'+name,req=opts.required?'required':'';if(type==='select')return `<div class="field ${opts.full?'full':''}"><label for="${id}">${label}</label><select id="${id}" ${req}>${opts.options.map(o=>`<option value="${esc(o[0])}">${esc(o[1])}</option>`).join('')}</select></div>`;let input=`<input id="${id}" type="${type}" ${req} ${opts.step?`step="${opts.step}"`:''} ${opts.min!==undefined?`min="${opts.min}"`:''} ${opts.placeholder?`placeholder="${esc(opts.placeholder)}"`:''} ${opts.value!==undefined?`value="${esc(opts.value)}"`:''}>`;if(type==='text'&&opts.suggest)return `<div class="field ${opts.full?'full':''}"><label for="${id}">${label}</label><div class="suggest-wrap">${input}<button type="button" class="suggest-toggle" data-suggest="${id}" aria-label="Afficher les suggestions">▾</button><div class="suggest-menu" id="${id}_menu"></div></div></div>`;return `<div class="field ${opts.full?'full':''}"><label for="${id}">${label}</label>${input}</div>`}
+const defs={
+job:{title:'Nouvelle impression',desc:'Ajoute un modèle à ta file et associe-lui un filament.',fields:()=>field('name','Nom du modèle','text',{required:true,full:true,placeholder:'Ex. Support pour manette'})+field('priority','Priorité','select',{options:[['normale','Normale'],['haute','Haute'],['basse','Basse']]})+field('status','Statut','select',{options:[['pending','À faire'],['progress','En cours']]})+`<div class="field full"><label>Filaments utilisés et quantité estimée</label><div class="use-labels"><span>Filament</span><span>Quantité (g)</span><span></span></div><div id="filamentUseList" class="filament-use-list"></div><button type="button" class="add-use" id="addFilamentUse">＋ Ajouter un filament</button><p class="hint">Tu peux associer plusieurs bobines à une même impression. La quantité sera proposée pour validation à la fin.</p></div>`+field('hours','Durée estimée (h)','number',{min:0,step:.25,value:0})+field('url','Lien du modèle (MakerWorld, Printables…)','url',{full:true,placeholder:'https://…'})+`<div class="field full"><label for="f_notes">Notes</label><textarea id="f_notes" placeholder="Réglages, supports, dimensions, remarques…"></textarea></div>`},
+filament:{title:'Ajouter une bobine',desc:'Enregistre une bobine. Commence à taper pour voir les suggestions, ou saisis ta propre valeur.',fields:()=>field('brand','Marque','text',{required:true,placeholder:'Tape ou sélectionne une marque',suggest:'brandSuggestions'})+field('material','Matériau','text',{placeholder:'Tape ou sélectionne un matériau',suggest:'materialSuggestions'})+field('color','Couleur','text',{required:true,placeholder:'Tape ou sélectionne une couleur',suggest:'colorSuggestions'})+field('hex','Couleur visuelle','color',{value:'#777777'})+field('remaining','Quantité restante (g)','number',{min:0,step:1,value:1000})+field('capacity','Poids initial (g)','number',{min:1,step:1,value:1000})+field('cost','Prix payé ($ CA)','number',{min:0,step:.01,value:0})+field('url','Lien du produit','url',{full:true,placeholder:'https://…'})},
+wish:{title:'Ajouter un souhait',desc:'Garde en mémoire un filament à acheter. Les suggestions restent modifiables.',fields:()=>field('name','Filament souhaité','text',{required:true,full:true,placeholder:'Ex. PETG-CF noir'})+field('brand','Marque','text',{placeholder:'Tape ou sélectionne une marque',suggest:'brandSuggestions'})+field('material','Matériau','text',{placeholder:'Tape ou sélectionne un matériau',suggest:'materialSuggestions'})+field('color','Couleur','text',{placeholder:'Tape ou sélectionne une couleur',suggest:'colorSuggestions'})+field('price','Prix prévu ($ CA)','number',{min:0,step:.01,value:0})+field('priority','Priorité','select',{options:[['Normale','Normale'],['Haute','Haute'],['Basse','Basse']]})+field('url','Lien d’achat','url',{full:true,placeholder:'https://…'})}
+};
+function setupSuggestions(){document.querySelectorAll('.suggest-wrap input').forEach(input=>{const menu=$(input.id+'_menu'),listId=input.id==='f_brand'?'brandSuggestions':input.id==='f_color'?'colorSuggestions':'materialSuggestions';const values=[...document.querySelectorAll('#'+listId+' option')].map(o=>o.value).filter(Boolean);const draw=()=>{const q=input.value.trim().toLowerCase();const matches=values.filter(v=>!q||v.toLowerCase().includes(q)).slice(0,100);menu.innerHTML=matches.length?matches.map(v=>`<button type="button" class="suggest-option">${esc(v)}</button>`).join(''):'<div class="suggest-option">Aucune suggestion — tu peux écrire ta propre valeur.</div>';menu.querySelectorAll('button').forEach(b=>b.onclick=()=>{input.value=b.textContent;menu.classList.remove('open')})};input.addEventListener('input',()=>{draw();menu.classList.add('open')});input.addEventListener('focus',()=>{draw()});$(input.id+'_menu');const toggle=document.querySelector(`[data-suggest="${input.id}"]`);toggle.onclick=()=>{draw();menu.classList.toggle('open')};document.addEventListener('click',e=>{if(!e.target.closest('.suggest-wrap'))menu.classList.remove('open')});});}
+function filamentUseRow(use={}){const options=[['','Choisir une bobine'],...data.filaments.map(f=>[f.id,`${f.brand} · ${f.color} · ${f.material} (${Math.round(f.remaining||0)} g restants)`])];return `<div class="filament-use-row"><select class="use-filament">${options.map(o=>`<option value="${esc(o[0])}" ${o[0]===use.filamentId?'selected':''}>${esc(o[1])}</option>`).join('')}</select><input class="use-grams" type="number" min="0" step="1" placeholder="0" value="${use.grams??''}"><button type="button" class="remove-use" title="Retirer cette ligne">×</button></div>`}
+function addFilamentUse(use={}){$('filamentUseList').insertAdjacentHTML('beforeend',filamentUseRow(use))}
+function readFilamentUses(){return [...document.querySelectorAll('.filament-use-row')].map(r=>({filamentId:r.querySelector('.use-filament').value,grams:Number(r.querySelector('.use-grams').value)||0})).filter(x=>x.filamentId)}
+function openModal(type,id=null){modalType=type;editId=id;editingHistory=false;let d=defs[type];$('modalTitle').textContent=id?({job:'Modifier l’impression',filament:'Modifier la bobine',wish:'Modifier le souhait'}[type]):d.title;$('modalDesc').textContent=d.desc;$('formFields').innerHTML=d.fields();setupSuggestions();let item=null;if(id){if(type==='job'){item=data.jobs.find(x=>x.id===id);if(!item){item=data.history.find(x=>x.id===id);editingHistory=!!item}}else item=(type==='filament'?data.filaments:data.wishes).find(x=>x.id===id)}if(type==='job'){let oldUses=item?.filamentUses||((item?.filamentId)?[{filamentId:item.filamentId,grams:item.grams||0}]:[]);if(oldUses.length)oldUses.forEach(addFilamentUse);else addFilamentUse()}if(item)Object.entries(item).forEach(([k,v])=>{let el=$('f_'+k);if(el&&v!==undefined)el.value=v});$('modalBackdrop').classList.add('show')}
+function closeModal(){$('modalBackdrop').classList.remove('show');$('entryForm').reset();editId=null;editingHistory=false}
+$('cancelModal').onclick=closeModal;$('formFields').addEventListener('click',e=>{if(e.target.id==='addFilamentUse')addFilamentUse();if(e.target.classList.contains('remove-use')){let rows=document.querySelectorAll('.filament-use-row');if(rows.length>1)e.target.closest('.filament-use-row').remove();else{e.target.closest('.filament-use-row').querySelector('select').value='';e.target.closest('.filament-use-row').querySelector('input').value=''}}});$('modalBackdrop').onclick=e=>{if(e.target===$('modalBackdrop'))closeModal()};
+document.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>openModal(b.dataset.add));
+$('quickAdd').onclick=()=>{let choice=prompt('Que veux-tu ajouter ? Tape : impression, bobine ou souhait');if(!choice)return;let s=choice.toLowerCase();openModal(s.includes('bob')?'filament':s.includes('souh')?'wish':'job')};
+$('entryForm').onsubmit=e=>{e.preventDefault();let get=k=>$('f_'+k)?.value??'';let id=editId||uid(),item={id};if(modalType==='job'){let uses=readFilamentUses();Object.assign(item,{name:get('name'),priority:get('priority'),status:get('status'),filamentUses:uses,filamentId:uses[0]?.filamentId||'',grams:uses.reduce((sum,u)=>sum+u.grams,0),hours:+get('hours'),url:get('url'),notes:get('notes')})}if(modalType==='filament'){Object.assign(item,{brand:get('brand'),material:get('material'),color:get('color'),hex:get('hex'),remaining:+get('remaining'),capacity:+get('capacity'),cost:+get('cost'),url:get('url')})}if(modalType==='wish'){Object.assign(item,{name:get('name'),brand:get('brand'),material:get('material'),color:get('color'),price:+get('price'),priority:get('priority'),url:get('url')})}let arr=modalType==='job'?(editingHistory?data.history:data.jobs):modalType==='filament'?data.filaments:data.wishes;let ix=arr.findIndex(x=>x.id===id);if(ix>=0){if(modalType==='job'&&editingHistory){item.finishedAt=arr[ix].finishedAt;item.inventoryDeducted=arr[ix].inventoryDeducted}arr[ix]=item}else arr.push(item);let wasEdit=!!editId;closeModal();save();toast(wasEdit?'Modifications enregistrées':'Ajout enregistré')};
+function finishJob(id){
+  let i=data.jobs.findIndex(j=>String(j.id)===String(id));
+  if(i<0)return;
+  let j=data.jobs[i];
+  let uses=j.filamentUses||((j.filamentId)?[{filamentId:j.filamentId,grams:j.grams||0}]:[]);
+  if(!confirm('Confirmer que cette impression est terminée ?'))return;
+
+  // Chaque filament estimé devient un retrait en attente, modifiable dans l'inventaire.
+  uses.forEach(u=>{
+    const f=data.filaments.find(x=>String(x.id)===String(u.filamentId));
+    if(!f)return;
+    data.pendingWithdrawals.push({
+      id:uid(), jobId:j.id, jobName:j.name,
+      filamentId:f.id, grams:Math.max(0,Number(u.grams)||0),
+      createdAt:new Date().toISOString()
+    });
+  });
+  data.jobs.splice(i,1);
+  j.finishedAt=new Date().toISOString();
+  j.inventoryDeducted=false;
+  data.history.unshift(j);
+  save();
+  toast(uses.length?'Impression terminée · retrait à vérifier dans l’inventaire':'Impression terminée');
+}
+function updateWithdrawal(id,value){
+  const w=data.pendingWithdrawals.find(x=>String(x.id)===String(id));
+  if(!w)return;
+  w.grams=Math.max(0,Number(value)||0);
+  save();
+}
+function applyWithdrawal(id){
+  const w=data.pendingWithdrawals.find(x=>String(x.id)===String(id));
+  if(!w)return;
+  const f=data.filaments.find(x=>String(x.id)===String(w.filamentId));
+  if(!f){toast('Bobine introuvable dans l’inventaire');return}
+  const amount=Math.max(0,Number(w.grams)||0);
+  if(amount>(Number(f.remaining)||0) && !confirm(`Le retrait de ${Math.round(amount)} g dépasse le stock disponible (${Math.round(f.remaining||0)} g). Continuer quand même ?`))return;
+  f.remaining=Math.max(0,(Number(f.remaining)||0)-amount);
+  data.pendingWithdrawals=data.pendingWithdrawals.filter(x=>String(x.id)!==String(id));
+  data.history.forEach(j=>{if(String(j.id)===String(w.jobId))j.inventoryDeducted=true});
+  save();
+  toast(`${Math.round(amount)} g retirés de ${f.brand} · ${f.color}`);
+}
+function cancelWithdrawal(id){
+  if(!confirm('Annuler ce retrait ? Le stock restera inchangé.'))return;
+  data.pendingWithdrawals=data.pendingWithdrawals.filter(x=>String(x.id)!==String(id));
+  save();
+  toast('Retrait annulé · stock inchangé');
+}
+function moveJob(id,dir){let i=data.jobs.findIndex(x=>x.id===id),n=i+dir;if(n<0||n>=data.jobs.length)return;[data.jobs[i],data.jobs[n]]=[data.jobs[n],data.jobs[i]];save()}
+function del(type,id){if(!confirm('Supprimer cette impression ou cet élément ?'))return;let key=type==='job'?'jobs':type==='filament'?'filaments':'wishes';data[key]=data[key].filter(x=>String(x.id)!==String(id));if(type==='job')data.history=data.history.filter(x=>String(x.id)!==String(id));if(type==='filament'){data.jobs.forEach(j=>{if(j.filamentId===id)j.filamentId='';if(j.filamentUses)j.filamentUses=j.filamentUses.filter(u=>u.filamentId!==id)});data.history.forEach(j=>{if(j.filamentId===id)j.filamentId='';if(j.filamentUses)j.filamentUses=j.filamentUses.filter(u=>u.filamentId!==id)})}save();toast('Élément supprimé')}
+function delHistory(id){if(!confirm('Supprimer cette impression terminée de l’historique ?'))return;data.history=data.history.filter(j=>String(j.id)!==String(id));save();toast('Impression supprimée de l’historique')}
+function jobHTML(j,i,history=false){
+let uses=j.filamentUses||((j.filamentId)?[{filamentId:j.filamentId,grams:j.grams||0}]:[]);
+let filamentLabel=uses.map(u=>{let f=data.filaments.find(x=>x.id===u.filamentId);return f?`${esc(f.brand)} · ${esc(f.material)} ${esc(f.color)} (${Math.round(u.grams||0)} g)`:''}).filter(Boolean).join(' + ');
+let statusLabel=j.status==='progress'?'En cours':j.status==='finished'?'Fini':'En attente';
+return `<div class="job ${history?'':'sortable-job'}" ${history?'':'data-job-id="'+esc(j.id)+'"'}>
+${history?'':`<span class="drag" aria-hidden="true" title="Ordre de la file">☷</span>`}
+<span class="priority">${i+1}</span>
+<div class="job-main"><div class="job-title">${esc(j.name)} ${j.url?`<a href="${esc(j.url)}" target="_blank" rel="noopener">↗</a>`:''}</div>
+<div class="job-meta">${filamentLabel||'Filament non défini'} · ${j.grams||0} g au total · ${j.hours||0} h ${j.notes?'· '+esc(j.notes):''}</div></div>
+${history?'<span class="status done">Fini</span>':`<select class="job-status-select" aria-label="Statut de ${esc(j.name)}" onchange="setJobStatus('${esc(j.id)}',this.value)">
+<option value="pending" ${j.status!=='progress'&&j.status!=='finished'?'selected':''}>En attente</option>
+<option value="progress" ${j.status==='progress'?'selected':''}>En cours</option>
+<option value="finished">Fini</option></select>`}
+${history?`<div class="job-actions"><button class="icon-btn" title="Dupliquer cette impression" onclick="duplicateJob('${esc(j.id)}',true)">⧉</button><button class="icon-btn edit" title="Modifier l’impression terminée" onclick="openModal('job','${esc(j.id)}')">✎</button><button class="icon-btn" title="Supprimer" onclick="delHistory('${esc(j.id)}')">×</button></div>`:
+`<div class="job-actions"><button class="queue-order-btn" title="Monter dans la file" onclick="moveJob('${esc(j.id)}',-1)">↑ Monter</button><button class="queue-order-btn" title="Descendre dans la file" onclick="moveJob('${esc(j.id)}',1)">↓ Descendre</button><button class="icon-btn" title="Dupliquer cette impression" onclick="duplicateJob('${esc(j.id)}',false)">⧉</button><button class="icon-btn edit" title="Modifier" onclick="openModal('job','${esc(j.id)}')">✎</button><button class="icon-btn" title="Terminer" onclick="finishJob('${esc(j.id)}')">✓</button><button class="icon-btn" title="Supprimer" onclick="del('job','${esc(j.id)}')">×</button></div>`}
+</div>`;
+}
+
+function duplicateJob(id,fromHistory=false){
+  const source=(fromHistory?data.history:data.jobs).find(j=>String(j.id)===String(id));
+  if(!source)return;
+  const copy={...source,id:uid(),status:'pending'};
+  delete copy.finishedAt;
+  delete copy.inventoryDeducted;
+  if(Array.isArray(source.filamentUses))copy.filamentUses=source.filamentUses.map(u=>({...u}));
+  data.jobs.push(copy);
+  save();
+  go('queue');
+  openModal('job',copy.id);
+  toast('Copie créée · tu peux maintenant la modifier');
+}
+
+function setJobStatus(id,status){if(status==='finished'){finishJob(id);return}let j=data.jobs.find(x=>String(x.id)===String(id));if(!j)return;j.status=status==='progress'?'progress':'pending';save();toast('Statut mis à jour')}
+function enableJobDrag(){}
+function render(){let pending=data.jobs.length,grams=data.filaments.reduce((a,f)=>a+(+f.remaining||0),0),spend=data.filaments.reduce((a,f)=>a+(+f.cost||0),0);$('sQueue').textContent=pending;$('sSpools').textContent=data.filaments.length;$('sGrams').textContent=Math.round(grams).toLocaleString('fr-CA')+' g disponibles';$('sSpend').textContent=money(spend);$('sDone').textContent=data.history.length;$('dashBudget').textContent=money(spend);
+$('dashQueue').innerHTML=data.jobs.length?`<div class="job-list">${data.jobs.slice(0,4).map((j,i)=>jobHTML(j,i,false)).join('')}</div>`:`<div class="empty"><div class="big">▤</div><b>Aucune impression planifiée</b><p>Ajoute ton premier modèle à la file.</p><button class="btn secondary" onclick="openModal('job')">＋ Ajouter une impression</button></div>`;
+$('completedCount').textContent=data.history.length+' terminée(s)';$('completedList').innerHTML=data.history.length?`<div class="job-list">${data.history.map((j,i)=>jobHTML(j,i,true)).join('')}</div>`:`<div class="empty"><b>Aucune impression terminée</b><p>Quand tu termines une impression, elle apparaîtra ici.</p></div>`;
+$('queueList').innerHTML=data.jobs.length?`<div class="job-list">${data.jobs.map((j,i)=>jobHTML(j,i,false)).join('')}</div>`:`<div class="empty"><div class="big">▤</div><b>Ta file est vide</b><p>Ajoute les impressions que tu souhaites réaliser, puis organise leur ordre.</p><button class="btn secondary" onclick="openModal('job')">＋ Première impression</button></div>`;
+
+$('dashFilaments').innerHTML=data.filaments.length?data.filaments.slice(0,4).map(f=>`<div style="display:flex;align-items:center;gap:10px;margin:12px 0"><span class="swatch" style="width:27px;height:27px;background:${esc(f.hex||'#777')}"></span><div style="flex:1"><b style="font-size:12px">${esc(f.brand)} · ${esc(f.color)}</b><div class="muted">${esc(f.material)} · ${f.remaining} g</div></div><span class="muted">${Math.round(100*(f.remaining||0)/(f.capacity||1000))}%</span></div>`).join(''):`<div class="empty"><div class="big">◉</div><b>Aucune bobine enregistrée</b><p>Ajoute tes bobines pour connaître ton stock réel.</p><button class="btn secondary" onclick="openModal('filament')">＋ Ajouter une bobine</button></div>`;
+$('withdrawalCount').textContent=data.pendingWithdrawals.length+' en attente';
+$('pendingWithdrawals').innerHTML=data.pendingWithdrawals.length?`<div class="job-list">${data.pendingWithdrawals.map(w=>{
+  const f=data.filaments.find(x=>String(x.id)===String(w.filamentId));
+  return `<div class="job" style="align-items:center;flex-wrap:wrap">
+    <span class="swatch" style="background:${esc(f?.hex||'#777')}"></span>
+    <div class="job-main"><div class="job-title">${esc(w.jobName||'Impression terminée')}</div><div class="job-meta">${f?`${esc(f.brand)} · ${esc(f.material)} · ${esc(f.color)} — ${Math.round(f.remaining||0)} g disponibles`:'Bobine introuvable'}</div></div>
+    <label style="display:flex;align-items:center;gap:7px;font-size:12px;color:var(--muted)">Retrait <input aria-label="Quantité à retirer en grammes" type="number" min="0" step="1" value="${Number(w.grams)||0}" onchange="updateWithdrawal('${esc(w.id)}',this.value)" style="width:90px;background:#0d1526;border:1px solid #2c3a56;color:var(--text);padding:8px;border-radius:8px"> g</label>
+    <div class="job-actions"><button class="btn" onclick="applyWithdrawal('${esc(w.id)}')" ${f?'':'disabled'}>Valider le retrait</button><button class="icon-btn" title="Annuler le retrait" onclick="cancelWithdrawal('${esc(w.id)}')">×</button></div>
+  </div>`;
+}).join('')}</div>`:`<div class="empty"><div class="big">✓</div><b>Aucun retrait en attente</b><p>Quand tu termines une impression, sa consommation estimée apparaîtra ici. Tu pourras corriger les grammes avant de valider.</p></div>`;
+$('filamentCount').textContent=data.filaments.length+' bobine(s)';let q=($('filamentSearch')?.value||'').toLowerCase();let filtered=data.filaments.filter(f=>(f.brand+' '+f.material+' '+f.color).toLowerCase().includes(q));$('filamentCards').innerHTML=filtered.length?filtered.map(f=>{let pct=Math.max(0,Math.min(100,100*(f.remaining||0)/(f.capacity||1000)));return `<div class="filament-card"><div class="filament-top"><span class="swatch" style="background:${esc(f.hex||'#777')}"></span><div><div class="filament-name">${esc(f.brand)} · ${esc(f.color)}</div><div class="muted">${esc(f.material)}</div></div></div><div class="tag">${esc(f.material)}</div><div class="bar"><span style="width:${pct}%"></span></div><div class="card-bottom"><div><b>${Math.round(f.remaining||0)} g</b><div class="muted">sur ${f.capacity||0} g · ${Math.round(pct)}%</div></div><div style="text-align:right"><b>${money(f.cost)}</b><div class="muted">prix payé</div></div></div><div class="card-bottom"><a class="muted" href="${esc(f.url||'#')}" target="_blank" rel="noopener">${f.url?'Voir le produit ↗':'Aucun lien'}</a><span><button class="icon-btn" onclick="openModal('filament','${f.id}')">✎</button> <button class="icon-btn" onclick="del('filament','${f.id}')">×</button></span></div></div>`}).join(''):`<div class="empty" style="grid-column:1/-1"><div class="big">◉</div><b>${data.filaments.length?'Aucun résultat':'Ton inventaire est vide'}</b><p>${data.filaments.length?'Essaie une autre recherche.':'Enregistre tes bobines pour suivre les couleurs, matériaux et quantités.'}</p></div>`;
+$('wishTotal').textContent=data.wishes.length+' souhait(s)';$('wishCards').innerHTML=data.wishes.length?data.wishes.map(w=>`<div class="wish-card"><div class="muted">${esc(w.brand||'Marque à choisir')} · ${esc(w.material)}</div><h3>${esc(w.name)}</h3><div class="muted">${esc(w.color||'Couleur non précisée')}</div><div class="price">${money(w.price)}</div><span class="tag">${esc(w.priority)} priorité</span><div class="card-bottom"><a href="${esc(w.url||'#')}" target="_blank" rel="noopener">${w.url?'Voir le produit ↗':'Lien à ajouter'}</a><span><button class="icon-btn" onclick="openModal('wish','${w.id}')">✎</button> <button class="icon-btn" onclick="del('wish','${w.id}')">×</button></span></div></div>`).join(''):`<div class="empty" style="grid-column:1/-1"><div class="big">♡</div><b>Aucun souhait pour le moment</b><p>Ajoute les filaments que tu aimerais acheter.</p><button class="btn secondary" onclick="openModal('wish')">＋ Ajouter un souhait</button></div>`;
+$('stCost').textContent=money(spend);$('stStock').textContent=(grams/1000).toFixed(2)+' kg';$('stDone').textContent=data.history.length;$('stPending').textContent=pending;let datedHistory=data.history.filter(j=>j.finishedAt).sort((a,b)=>new Date(a.finishedAt)-new Date(b.finishedAt));let firstDate=datedHistory[0]?.finishedAt;$('stSince').textContent=firstDate?`depuis le ${new Date(firstDate).toLocaleDateString('fr-CA',{day:'numeric',month:'long',year:'numeric'})}`:'Date de la première impression à venir';$('stSinceCount').textContent=`${data.history.length} impression(s) depuis`;
+let mats={};data.filaments.forEach(f=>mats[f.material]=(mats[f.material]||0)+(+f.remaining||0));let max=Math.max(1,...Object.values(mats));$('stockChart').innerHTML=Object.keys(mats).length?`<div style="display:grid;gap:13px">${Object.entries(mats).map(([m,g])=>`<div><div style="display:flex;justify-content:space-between;font-size:12px"><b>${esc(m)}</b><span class="muted">${Math.round(g)} g</span></div><div class="bar"><span style="width:${100*g/max}%"></span></div></div>`).join('')}</div>`:`<div class="empty"><b>Pas encore de données</b><p>Ajoute des bobines à ton inventaire.</p></div>`;
+$('history').innerHTML=data.history.length?`<div class="job-list">${data.history.slice(0,5).map((j,i)=>jobHTML(j,i,true)).join('')}</div>`:`<div class="empty"><b>Aucune impression terminée</b><p>Les projets terminés apparaîtront ici.</p></div>`;
+}
+$('filamentSearch').addEventListener('input',render);
+render();
+</script>
+</body>
+</html>
